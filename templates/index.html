@@ -1,0 +1,34 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Drowsiness Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <h1>Driver Drowsiness Detection</h1>
+
+    <section class="panel">
+      <h2>Live Camera</h2>
+      <p>Live camera inference (shows HR, EAR and state). Allow browser to access camera if prompted.</p>
+      <div class="live">
+        <img src="{{ url_for('video_feed') }}" id="live_feed" width="720" height="540">
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Upload Video</h2>
+      <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="video" accept="video/*" required>
+        <button type="submit" class="btn">Upload & Analyze</button>
+      </form>
+    </section>
+
+    <footer>
+      <small>Model: rPPG → HR regressor + EAR fusion (rule-based).</small>
+    </footer>
+  </div>
+</body>
+</html>
